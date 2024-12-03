@@ -1,10 +1,16 @@
 
-#### This branch is created to refactor the **totalCostFor** function in onlineStore.ts.
+## This branch is created to refactor the **totalCostFor** function in onlineStore.ts.
 
 ### Technologies used
 - TypeScript
 - vitest (testing)
 
+## Note :
+
+```
+totalCostFor availble in exercise-1/onlineStore.ts
+Bad and Better Variable names, Function names avialable in exercise-1/README.md
+```
  
 ### Usage
 - ### Clone the Repository
