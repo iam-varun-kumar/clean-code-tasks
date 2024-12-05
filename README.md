@@ -1,21 +1,16 @@
 
-## This branch is created to refactor the **totalCostFor** function in onlineStore.ts.
+## This branch is created to refactor the **Car Rental Service** function in exercise - 2 directory.
+
+- #### It calculates the total bill for all the rental cars, generates the HTML statement and sends the email.
 
 ### Technologies used
 - TypeScript
 - vitest (testing)
-
-## Note :
-
-```
-totalCostFor availble in exercise-1/onlineStore.ts
-Bad and Better Variable names, Function names avialable in exercise-1/README.md
-```
  
 ### Usage
 - ### Clone the Repository
 ```sh
-   git clone -b task/exercise-1/refactor https://github.com/varun-martha/clean-code-tasks.git
+   git clone -b task/car-rental https://github.com/varun-martha/clean-code-tasks.git
 ```
 - ### Check out to Directory
 ```sh
@@ -28,6 +23,10 @@ Bad and Better Variable names, Function names avialable in exercise-1/README.md
 - ### Run Tests
    ```shell
    npm run test
+   ```
+- ### Run lint
+   ```shell
+   npm run lint
    ```
 
 ### Thank you ! 
