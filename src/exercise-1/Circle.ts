@@ -1,11 +1,19 @@
 const PI = 3.14;
 
-class Circle{
+export class Circle{
 
    radius: number
 
    constructor(radius: number) {
-        this.radius = radius
+        try{
+            if(radius <= 0) {
+                throw new Error('Radius should not be negative');
+            } 
+            this.radius = radius;
+        } catch(err) {
+            throw new Error(`${err}`);
+        }
+
    }
 
    area = () => {
