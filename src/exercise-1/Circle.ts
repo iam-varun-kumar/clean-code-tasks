@@ -26,7 +26,3 @@ export class Circle{
     }
 
 }
-
-const circle = new Circle(4);
-circle.area();
-circle.circumference();
