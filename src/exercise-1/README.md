@@ -20,7 +20,7 @@ S.No | Bad Name | Better Name |
 14 | money | userIncome
 15 | input | userInput
 16 | tempIndex | userIndex 
-17 | loggedUser | currentUser
+17 | currentUser | loggedUser
 18 | date | today
 19 | time | currentTime
 20 | discount | DISCOUNT_RATE
