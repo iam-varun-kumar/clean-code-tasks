@@ -3,6 +3,7 @@ import { Car, CarType } from "./car";
 export class Rent {
   private _car: Car;
   private _days: number;
+  private _coins!: number;
 
   constructor(car: Car, days: number) {
     this._car = car;
@@ -14,6 +15,14 @@ export class Rent {
   }
   public get days(): number {
     return this._days;
+  }
+
+  public get coins() {
+    this._coins = 1;
+    if(this._days > 5) {
+      this._coins += 2
+    }
+    return this._coins;
   }
 
 
