@@ -17,7 +17,7 @@ export class Rent {
   }
 
 
-  public rentalAmount() {
+  public amount() {
 
     let amount= 0;
 

@@ -33,7 +33,7 @@ export class Customer {
   private totalRentalAmount() {
     let totalAmount = 0;
     for (const rental of this._rentals) {
-      totalAmount += rental.rentalAmount();
+      totalAmount += rental.amount();
     }
     return totalAmount;
   }
@@ -54,7 +54,7 @@ export class Customer {
     let result = `<h1>Bill generated for customer ${this._name}</h1><br>`;
 
     for (const rental of this._rentals) {
-      result += `<p>${rental.car.name}: ${rental.rentalAmount()}</p><br>`;
+      result += `<p>${rental.car.name}: ${rental.amount()}</p><br>`;
     }
 
     result += `<p>Balance due: ${this.totalRentalAmount()}</p>`;
@@ -70,7 +70,7 @@ export class Customer {
     let result = "Bill generated for customer " + this._name + " \n";
 
     for (const rental of this._rentals) {
-      result += "\t" + rental.car.name + "\t" + rental.rentalAmount() + "\n";
+      result += "\t" + rental.car.name + "\t" + rental.amount() + "\n";
     }
 
     result += `Balance due: ${this.totalRentalAmount()}\n`;
