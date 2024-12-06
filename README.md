@@ -1,5 +1,5 @@
 
-## This branch is created to refactor the **totalCostFor** function in onlineStore.ts.
+## This branch is created to refactor the **totalCostFor** function.
 
 ### Technologies used
 - TypeScript
@@ -8,7 +8,7 @@
 ## Note :
 
 ```
-totalCostFor availble in exercise-1/onlineStore.ts
+Created Orders class and added totalCost() method to it.
 Bad and Better Variable names, Function names avialable in exercise-1/README.md
 ```
  
