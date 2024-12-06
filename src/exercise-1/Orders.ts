@@ -10,6 +10,7 @@ export class Orders {
     private static HIGH_ORDER_DISCOUNT_RATE = 0.02;
 
     private _products : IProduct[];
+    private _currentProduct!: IProduct;
 
     constructor(products: IProduct[]) {
         if(products.length === 0) {
@@ -17,26 +18,30 @@ export class Orders {
         }
         this._products = products;
     }
+    set currentProduct(product: IProduct) {
+        this._currentProduct = product;
+    }
 
-    private basePrice(quantity: number, price: number) {
-        return quantity * price;
+    private basePrice() {
+        return this._currentProduct.quantity * this._currentProduct.price;
     }
     
-    private discount(quantity: number, price: number) {
+    private discount() {
         
-        const discount = Math.max(0, quantity - Orders.DISCOUNT_THRESHOLD_QUANTITY) * price * Orders.DISCOUNT_RATE;
+        const discount = Math.max(0, this._currentProduct.quantity - Orders.DISCOUNT_THRESHOLD_QUANTITY) * this._currentProduct.price * Orders.DISCOUNT_RATE;
         return discount;
     }
 
-    private shipping(quantity: number, price: number): number {
+    private shipping(): number {
 
-        const productShippingCost = Math.min(Orders.MAX_SHIPPING_FEE, quantity * price * Orders.SHIPPING_DISCOUNT_RATE);
+        const productShippingCost = Math.min(Orders.MAX_SHIPPING_FEE, this._currentProduct.quantity * this._currentProduct.price * Orders.SHIPPING_DISCOUNT_RATE);
         return productShippingCost;
     }
 
     private costFor(product: IProduct): number {
         let productCost = 0;
-        productCost = this.basePrice(product.quantity, product.price) - this.discount(product.quantity, product.price) + this.shipping(product.quantity, product.price);
+        this._currentProduct = product;
+        productCost = this.basePrice() - this.discount() + this.shipping();
         return productCost;
     }
 
