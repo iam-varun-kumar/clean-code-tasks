@@ -1,5 +1,5 @@
 import { IProduct } from "./interfaces";
-import { Orders } from "./onlineStore";
+import { Orders } from "./Orders";
 import { describe, it, expect} from "vitest";
 
 describe('Tests related to the totalCostFor method', () => {
