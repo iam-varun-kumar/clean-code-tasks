@@ -5,15 +5,10 @@ export class Circle{
    radius: number
 
    constructor(radius: number) {
-        try{
-            if(radius <= 0) {
-                throw new Error('Radius should not be negative');
-            } 
-            this.radius = radius;
-        } catch(err) {
-            throw new Error(`${err}`);
-        }
-
+        if(radius <= 0) {
+            throw new Error('Radius should not be negative');
+        } 
+        this.radius = radius;
    }
 
    area = () => {
