@@ -39,12 +39,8 @@ export class Customer {
   }
 
   private get coins() {
-    const FIVE = 5;
     for (const rental of this._rentals) {
-      this._coins += 1;
-      if (rental.days > FIVE) {
-        this._coins += 2;
-      }
+      this._coins += rental.coins;
     }
     return this._coins;
   }
