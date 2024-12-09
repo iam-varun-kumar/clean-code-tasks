@@ -1,47 +1,22 @@
-import { IProduct } from "./interfaces";
+import Product from "./Product";
 
 export class Orders {
 
-    private static DISCOUNT_THRESHOLD_QUANTITY = 10;
-    private static DISCOUNT_RATE = 0.1;
-    private static MAX_SHIPPING_FEE = 40;
-    private static SHIPPING_DISCOUNT_RATE = 0.1;
     private static HIGH_ORDER_THRESHOLD = 1000;
     private static HIGH_ORDER_DISCOUNT_RATE = 0.02;
 
-    private _products : IProduct[];
-    private _currentProduct!: IProduct;
+    private _products : Product[];
 
-    constructor(products: IProduct[]) {
+    constructor(products: Product[]) {
         if(products.length === 0) {
             throw new Error('No Products');
         }
         this._products = products;
     }
-    set currentProduct(product: IProduct) {
-        this._currentProduct = product;
-    }
 
-    private basePrice() {
-        return this._currentProduct.quantity * this._currentProduct.price;
-    }
-    
-    private discount() {
-        
-        const discount = Math.max(0, this._currentProduct.quantity - Orders.DISCOUNT_THRESHOLD_QUANTITY) * this._currentProduct.price * Orders.DISCOUNT_RATE;
-        return discount;
-    }
-
-    private shipping(): number {
-
-        const productShippingCost = Math.min(Orders.MAX_SHIPPING_FEE, this._currentProduct.quantity * this._currentProduct.price * Orders.SHIPPING_DISCOUNT_RATE);
-        return productShippingCost;
-    }
-
-    private costFor(product: IProduct): number {
+    private costFor(product: Product): number {
         let productCost = 0;
-        this._currentProduct = product;
-        productCost = this.basePrice() - this.discount() + this.shipping();
+        productCost = product.basePrice() - product.discount() + product.shipping();
         return productCost;
     }
 
