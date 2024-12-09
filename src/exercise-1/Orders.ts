@@ -15,22 +15,17 @@ export class Orders {
     }
 
     private costFor(product: Product): number {
-        let productCost = 0;
-        productCost = product.basePrice() - product.discount() + product.shipping();
-        return productCost;
+        return product.basePrice() - product.discount() + product.shipping();
     }
 
     public totalCost(): number {
-        let totalOrdersCost = 0;
-
+        let orderCost = 0;
         for (const product of this._products) {
-            let productCost = this.costFor(product); 
-            totalOrdersCost += productCost;
+            orderCost += this.costFor(product);
         }
-        if(totalOrdersCost > Orders.HIGH_ORDER_THRESHOLD) {
-            totalOrdersCost -= totalOrdersCost * Orders.HIGH_ORDER_DISCOUNT_RATE;
+        if(orderCost > Orders.HIGH_ORDER_THRESHOLD) {
+            orderCost -= orderCost * Orders.HIGH_ORDER_DISCOUNT_RATE;
         }
-
-        return totalOrdersCost;
+        return orderCost;
     }
 }
