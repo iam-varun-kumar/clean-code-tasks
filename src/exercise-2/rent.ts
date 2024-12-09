@@ -18,13 +18,9 @@ export class Rent {
   }
 
   public get coins() {
-    this._coins = 1;
-    if(this._days > 5) {
-      this._coins += 2
-    }
+    this._coins = this._days > 5 ? 2 : 1;
     return this._coins;
   }
-
 
   public amount() {
 
