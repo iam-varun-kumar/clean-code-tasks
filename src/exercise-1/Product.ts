@@ -22,15 +22,11 @@ class Product {
     }
 
     public discount() {
-        
-        const discount = Math.max(0, this.quantity - Product.DISCOUNT_THRESHOLD_QUANTITY) * this.price * Product.DISCOUNT_RATE;
-        return discount;
+        return Math.max(0, this.quantity - Product.DISCOUNT_THRESHOLD_QUANTITY) * this.price * Product.DISCOUNT_RATE;
     }
 
     public shipping(): number {
-
-        const productShippingCost = Math.min(Product.MAX_SHIPPING_FEE, this.quantity * this.price * Product.SHIPPING_DISCOUNT_RATE);
-        return productShippingCost;
+        return Math.min(Product.MAX_SHIPPING_FEE, this.quantity * this.price * Product.SHIPPING_DISCOUNT_RATE);
     }
 }
 
