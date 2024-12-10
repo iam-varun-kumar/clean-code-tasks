@@ -12,4 +12,11 @@ export class Quantity {
     public isSame(quantity: Quantity) {
         return this.value === quantity.value
     }
+
+    public add(quantity: Quantity): Quantity {
+        return new Quantity({
+            value: this.value + quantity.value,
+            unit: ''
+        });
+    }
 }
