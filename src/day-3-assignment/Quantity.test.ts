@@ -49,4 +49,13 @@ describe('Tests related to the Quantity', () => {
         const result = quantityOne.isSame(quantityTwo);
         expect(result).toBeTruthy();
     });
+
+    test('should add two quantities with different units', () => {
+        const quantityOne = new Quantity({value: 20, unit:'cm'} as IQuantity);
+        const quantityTwo = new Quantity({value: 0.02, unit:'m'} as IQuantity);
+
+        const result = quantityOne.add(quantityTwo);
+        expect(result.value).toBe(22);
+        expect(result.unit).toBe('cm');
+    });
 })
