@@ -25,48 +25,6 @@ export class Quantity {
         this.unit = quantity.unit
     }
 
-    private convertLength(quantity: Quantity) {
-        if(this.unit === 'cm'){
-            if(quantity.unit === 'm') {
-                return new Quantity({value:100 * quantity.value, unit: 'cm'});
-            }
-        }
-        else if(this.unit === 'm') {
-            if(quantity.unit === 'cm') {
-                return new Quantity({value:0.01 * quantity.value, unit: 'm'});
-            }
-        }
-        throw new Error('Cannot convert');
-    }
-
-    private convertWeight(quantity: Quantity) {
-        if(this.unit === 'kg'){
-            if(quantity.unit === 'g') {
-                return new Quantity({value:0.001 * quantity.value, unit: 'kg'});
-            }
-        }
-        else if(this.unit === 'g') {
-            if(quantity.unit === 'kg') {
-                return new Quantity({value:1000 * quantity.value, unit: 'g'});
-            }
-        }
-        throw new Error('Cannot convert');
-    }
-
-    private convertLitres(quantity: Quantity) {
-        if(this.unit === 'ml'){
-            if(quantity.unit === 'L') {
-                return new Quantity({value: 1000 * quantity.value, unit: 'ml'});
-            }
-        }
-        else if(this.unit === 'L') {
-            if(quantity.unit === 'ml') {
-                return new Quantity({value:0.001 * quantity.value, unit: 'L'});
-            }
-        }
-        throw new Error('Cannot convert');
-    }
-
     public isSame(quantity: Quantity) {
         if(this.unit.toLowerCase() === quantity.unit.toLowerCase()) {
             return this.value === quantity.value;
@@ -122,5 +80,47 @@ export class Quantity {
             resultQuantity = resultQuantity.add(quantity);
         }
         return resultQuantity;
+    }
+
+    private convertLength(quantity: Quantity) {
+        if(this.unit === 'cm'){
+            if(quantity.unit === 'm') {
+                return new Quantity({value:100 * quantity.value, unit: 'cm'});
+            }
+        }
+        else if(this.unit === 'm') {
+            if(quantity.unit === 'cm') {
+                return new Quantity({value:0.01 * quantity.value, unit: 'm'});
+            }
+        }
+        throw new Error('Cannot convert');
+    }
+
+    private convertWeight(quantity: Quantity) {
+        if(this.unit === 'kg'){
+            if(quantity.unit === 'g') {
+                return new Quantity({value:0.001 * quantity.value, unit: 'kg'});
+            }
+        }
+        else if(this.unit === 'g') {
+            if(quantity.unit === 'kg') {
+                return new Quantity({value:1000 * quantity.value, unit: 'g'});
+            }
+        }
+        throw new Error('Cannot convert');
+    }
+
+    private convertLitres(quantity: Quantity) {
+        if(this.unit === 'ml'){
+            if(quantity.unit === 'L') {
+                return new Quantity({value: 1000 * quantity.value, unit: 'ml'});
+            }
+        }
+        else if(this.unit === 'L') {
+            if(quantity.unit === 'ml') {
+                return new Quantity({value:0.001 * quantity.value, unit: 'L'});
+            }
+        }
+        throw new Error('Cannot convert');
     }
 }
