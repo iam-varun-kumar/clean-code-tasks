@@ -25,4 +25,20 @@ describe('Tests related to the Quantity', () => {
         const result = lengthOne.add(lengthTwo);
         expect(result.value).toBe(300);
     }); 
+
+    test('should compare two quantities with units and give true', () => {
+        const quantityOne = new Quantity({value: 200, unit:'cm'} as IQuantity);
+        const quantityTwo = new Quantity({value: 200, unit:'cm'} as IQuantity);
+
+        const result = quantityOne.isSame(quantityTwo);
+        expect(result).toBeTruthy();
+    });
+
+    test('should compare two quantities with units and give false', () => {
+        const quantityOne = new Quantity({value: 200, unit:'cm'} as IQuantity);
+        const quantityTwo = new Quantity({value: 300, unit:'cm'} as IQuantity);
+
+        const result = quantityOne.isSame(quantityTwo);
+        expect(result).toBeFalsy();
+    });
 })
