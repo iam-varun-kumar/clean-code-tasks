@@ -10,6 +10,9 @@ export class Quantity {
     }
 
     public isSame(quantity: Quantity) {
+        if(this.unit.toLowerCase() === quantity.unit.toLowerCase()) {
+            return this.value === quantity.value;
+        }
         return this.value === quantity.value
     }
 
