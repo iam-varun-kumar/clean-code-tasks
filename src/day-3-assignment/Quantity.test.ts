@@ -17,4 +17,12 @@ describe('Tests related to the Quantity', () => {
         const result = lengthOne.isSame(lengthTwo);
         expect(result).toBeFalsy();
     });
+
+    test('should add two lengths and give new quantity object which holds the result', () => {
+        const lengthOne = new Quantity({value: 100, unit:''} as IQuantity);
+        const lengthTwo = new Quantity({value: 200, unit:''} as IQuantity);
+
+        const result = lengthOne.add(lengthTwo);
+        expect(result.value).toBe(300);
+    }); 
 })
