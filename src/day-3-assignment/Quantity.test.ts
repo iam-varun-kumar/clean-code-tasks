@@ -41,4 +41,12 @@ describe('Tests related to the Quantity', () => {
         const result = quantityOne.isSame(quantityTwo);
         expect(result).toBeFalsy();
     });
+
+    test('should compare two quantities with different units', () => {
+        const quantityOne = new Quantity({value: 2, unit:'cm'} as IQuantity);
+        const quantityTwo = new Quantity({value: 0.02, unit:'m'} as IQuantity);
+
+        const result = quantityOne.isSame(quantityTwo);
+        expect(result).toBeTruthy();
+    });
 })
