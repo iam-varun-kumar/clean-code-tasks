@@ -106,10 +106,21 @@ export class Quantity {
         } else {
             throw Error('Invalid input')
         } 
-        
+
         return new Quantity({
             value: this.value + quantityAfterConversion.value,
             unit: this.unit
         })
+    }
+
+    public addMany(quantities: Quantity[]) {
+        let resultQuantity = new Quantity({
+            value: this.value,
+            unit: this.unit
+        });
+        for(const quantity of quantities) {
+            resultQuantity = resultQuantity.add(quantity);
+        }
+        return resultQuantity;
     }
 }
