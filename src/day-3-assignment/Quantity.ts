@@ -39,9 +39,17 @@ export class Quantity {
     }
 
     public add(quantity: Quantity): Quantity {
+        if(lengths[this.unit] && lengths[quantity.unit]) {
+            const quantityAfterConversion = this.convertLength(quantity);
+            return new Quantity({
+                value: this.value + quantityAfterConversion.value,
+                unit: this.unit
+            })
+        }
+
         return new Quantity({
             value: this.value + quantity.value,
-            unit: ''
+            unit: this.unit
         });
     }
 }
