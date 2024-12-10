@@ -92,4 +92,14 @@ describe('Tests related to the Quantity', () => {
         expect(result.value).toBe(5000);
         expect(result.unit).toBe('ml');
     });
+
+    test('shoudl add n quantities and return the result', () => {
+        const quantityOne = new Quantity({value: 2000, unit:'g'} as IQuantity);
+        const quantityTwo = new Quantity({value: 3000, unit:'g'} as IQuantity);
+        const quantityThree = new Quantity({value: 3, unit:'kg'} as IQuantity);
+
+        const result = quantityOne.addMany([quantityTwo, quantityThree]);
+        expect(result.value).toBe(8000);
+        expect(result.unit).toBe('g');
+    })
 })
